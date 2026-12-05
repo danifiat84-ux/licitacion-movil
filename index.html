@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licitación Móvil - prototipo ilustrativo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f5c73">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Licitación Móvil">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e9edf1;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2733}
+#wrap{padding:16px 0;text-align:center}
+#note{font-size:12px;color:#5b6b7a;margin:0 auto 10px;max-width:390px}
+#phone{display:inline-block;width:390px;height:780px;background:#fff;border:10px solid #1d2733;border-radius:38px;position:relative;overflow:hidden;text-align:left;vertical-align:top}
+#status{height:26px;background:#0f5c73;color:#fff;font-size:12px;padding:6px 18px 0;display:-webkit-flex;display:flex;justify-content:space-between}
+.hdr{background:#0f5c73;color:#fff;padding:6px 18px 14px}
+.hdr h1{margin:0;font-size:20px}.hdr small{opacity:.85;font-size:12px}
+.back{font-size:13px;color:#cfe6ee;margin-bottom:4px;cursor:pointer}
+.screen{display:none;position:absolute;top:26px;left:0;right:0;bottom:56px;overflow:hidden;background:#f4f7f9}
+.screen.on{display:block}
+.body{padding:14px 16px}
+.card{background:#fff;border:1px solid #d7e0e6;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:15px}
+.meta{font-size:12px;color:#5b6b7a;margin:2px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:4px}
+.t-new{background:#fff1d6;color:#8a5a00}.t-ok{background:#d9f2e3;color:#14683a}.t-wait{background:#e3ecf5;color:#25507a}.t-warn{background:#fde2e2;color:#9b2323}
+.btn{display:block;width:100%;background:#0f7a99;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:600;text-align:center;margin-top:8px;cursor:pointer}
+.btn.sec{background:#fff;color:#0f5c73;border:1px solid #0f7a99}
+.btn.off{background:#b9c6cf}
+label{display:block;font-size:12px;color:#5b6b7a;margin:10px 0 4px}
+.inp{width:100%;border:1px solid #b8c6d0;border-radius:8px;padding:11px;font-size:16px;background:#fff}
+.row{display:-webkit-flex;display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid #eef2f5}
+.row b{font-weight:600}
+.chk{display:-webkit-flex;display:flex;font-size:13px;margin:8px 0;cursor:pointer}
+.box{width:20px;height:20px;border:2px solid #0f7a99;border-radius:5px;margin-right:10px;-webkit-flex:none;flex:none;text-align:center;line-height:16px;color:#fff;font-size:14px}
+.box.on{background:#0f7a99}
+#nav{position:absolute;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #d7e0e6;display:-webkit-flex;display:flex}
+#nav div{-webkit-flex:1;flex:1;text-align:center;font-size:11px;color:#6b7c8a;padding-top:10px;cursor:pointer}
+#nav div.on{color:#0f5c73;font-weight:700}
+#nav i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.step{display:-webkit-flex;display:flex;margin-bottom:0;font-size:13px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:7px;background:#c3d0d9;margin:3px 12px 0 0;-webkit-flex:none;flex:none;position:relative}
+.dot.done{background:#14a05a}.dot.cur{background:#0f7a99}
+.line{font-size:12px;color:#5b6b7a;margin-left:6px;border-left:2px solid #c3d0d9;padding:0 0 14px 18px;margin-top:-2px}
+.score{font-size:34px;font-weight:700;color:#14683a}
+.bar{height:8px;background:#e3ecf1;border-radius:4px;margin:3px 0 8px}.bar span{display:block;height:8px;background:#0f7a99;border-radius:4px}
+@media (max-width:500px){
+ body{background:#f4f7f9}
+ #wrap{padding:0}
+ #note{display:none}
+ #phone{display:block;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}
+ #status{display:none}
+ .screen{top:0;bottom:calc(56px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #nav{height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+}
+.reset{text-align:center;font-size:12px;color:#6b7c8a;margin:14px 0;text-decoration:underline;cursor:pointer}
+</style></head><body>
+<div id="wrap">
+<div id="note">Prototipo ilustrativo con datos ficticios. No es una aplicación oficial ni está conectada con ninguna plataforma.</div>
+<div id="phone">
+ <div id="status"><span>9:41</span><span>Licitación Móvil</span></div>
+
+ <div class="screen on" id="s-inv">
+  <div class="hdr"><h1>Invitaciones</h1><small>Contraincendios Ebro, S. L.</small></div>
+  <div class="body">
+   <div class="card" onclick="go('s-det')" style="cursor:pointer">
+    <span class="tag t-new">Nueva</span><span class="tag t-wait">Quedan 4 días</span>
+    <h3>Revisión y mantenimiento de extintores</h3>
+    <div class="meta">Contrato menor de servicios</div>
+    <div class="meta">Presupuesto máximo: 7.500,00 € + IVA</div>
+    <div class="meta">Plazo de ofertas: hasta el 09/12/2026 a las 14:00</div>
+   </div>
+   <div class="card">
+    <span class="tag t-new">Nueva</span><span class="tag t-wait">Quedan 6 días</span>
+    <h3>Suministro de extintores de polvo</h3>
+    <div class="meta">Contrato menor de suministros</div>
+    <div class="meta">Presupuesto máximo: 3.200,00 € + IVA</div>
+    <div class="meta">Plazo de ofertas: hasta el 11/12/2026 a las 14:00</div>
+   </div>
+   <div class="meta" style="text-align:center;margin-top:6px">Recibirás un aviso en el móvil con cada invitación nueva.</div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-det">
+  <div class="hdr"><div class="back" onclick="go('s-inv')">‹ Invitaciones</div><h1>Revisión y mantenimiento de extintores</h1></div>
+  <div class="body">
+   <div class="card">
+    <div class="row"><span>Tipo</span><b>Contrato menor</b></div>
+    <div class="row"><span>Presupuesto máximo</span><b>7.500,00 € + IVA</b></div>
+    <div class="row"><span>Plazo de ejecución</span><b>15 días</b></div>
+    <div class="row"><span>Fin de ofertas</span><b>09/12/2026, 14:00</b></div>
+    <div class="row"><span>Criterio de adjudicación</span><b>Precio</b></div>
+   </div>
+   <div class="card"><h3>Requisitos</h3>
+    <div class="meta">· Declaración responsable de capacidad y de no estar en prohibición de contratar</div>
+    <div class="meta">· Empresa mantenedora de instalaciones de protección contra incendios (RD 513/2017)</div>
+    <div class="meta">· Estar dado de alta en el Registro de Terceros</div>
+    <div class="meta">· Facturar por factura electrónica</div>
+   </div>
+   <div class="btn sec">Ver Documento de Licitación (PDF)</div>
+   <div class="btn" onclick="go('s-of')">Hacer oferta</div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-of">
+  <div class="hdr"><div class="back" onclick="go('s-det')">‹ Volver</div><h1>Tu oferta</h1><small>Revisión y mantenimiento de extintores</small></div>
+  <div class="body">
+   <label>Precio sin IVA (€)</label>
+   <input class="inp" id="precio" type="text" inputmode="decimal" value="6.301,00" oninput="calc()" onkeyup="calc()" onchange="calc()">
+   <div class="card" style="margin-top:12px">
+    <div class="row"><span>IVA (21 %)</span><b id="iva">1.323,21 €</b></div>
+    <div class="row" style="border:0"><span>Total con IVA</span><b id="tot">7.624,21 €</b></div>
+   </div>
+   <div id="aviso" class="meta" style="color:#9b2323;display:none">El precio supera el máximo de 7.500,00 € + IVA.</div>
+   <label>Plazo de ejecución</label>
+   <input class="inp" type="text" value="10 días">
+   <div class="chk" id="c1" onclick="tog('c1')"><span class="box on" id="b1">✓</span><span>Declaro que cumplo los requisitos y no estoy en prohibición de contratar</span></div>
+   <div class="chk" id="c2" onclick="tog('c2')"><span class="box on" id="b2">✓</span><span>Estoy dado de alta en Terceros</span></div>
+   <div class="btn" id="env" onclick="enviar()">Enviar oferta</div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-ok">
+  <div class="hdr"><h1>Oferta enviada</h1><small>Se ha registrado correctamente</small></div>
+  <div class="body">
+   <div class="card">
+    <h3>Revisión y mantenimiento de extintores</h3>
+    <div class="meta">Total ofertado: <b id="okt">7.624,21 €</b> (IVA incluido)</div>
+    <div class="meta">Justificante nº OF-2026-0417 (ficticio)</div>
+   </div>
+   <div class="card"><h3>Qué pasa ahora</h3>
+    <div class="step"><span class="dot done"></span>Oferta presentada</div><div class="line">Hoy, 09/12/2026</div>
+    <div class="step"><span class="dot cur"></span>Apertura y valoración</div><div class="line">Tras el fin del plazo</div>
+    <div class="step"><span class="dot"></span>Adjudicación y notificación</div><div class="line">Te avisaremos al móvil</div>
+    <div class="step"><span class="dot"></span>Factura y cobro</div>
+   </div>
+   <div class="btn" onclick="go('s-mis')">Ver mis ofertas</div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-mis">
+  <div class="hdr"><h1>Mis ofertas</h1><small>Contraincendios Ebro, S. L.</small></div>
+  <div class="body">
+   <div class="card" id="nueva" style="display:none">
+    <span class="tag t-wait">En valoración</span>
+    <h3>Revisión y mantenimiento de extintores</h3>
+    <div class="meta">Ofertado: 7.624,21 € (IVA incluido)</div>
+   </div>
+   <div class="card" onclick="go('s-adj')" style="cursor:pointer">
+    <span class="tag t-ok">Adjudicada</span>
+    <h3>Suministro de extintores de CO₂</h3>
+    <div class="meta">Importe: 2.904,00 € (IVA incluido)</div>
+    <div class="meta">Toca para ver la notificación y facturar</div>
+   </div>
+   <div class="card">
+    <span class="tag t-warn">No adjudicada</span>
+    <h3>Señalización de evacuación</h3>
+    <div class="meta">Otra oferta tuvo menor precio.</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-adj">
+  <div class="hdr"><div class="back" onclick="go('s-mis')">‹ Mis ofertas</div><h1>Adjudicación</h1><small>Suministro de extintores de CO₂</small></div>
+  <div class="body">
+   <div class="card"><span class="tag t-ok">Adjudicada</span>
+    <div class="meta" style="margin-top:6px">Has recibido la notificación de adjudicación. Firma y devuélvela en 5 días.</div>
+    <div class="btn" id="firma" style="margin-top:10px" onclick="firmar()">Firmar y devolver</div>
+   </div>
+   <div class="card"><h3>Datos para tu factura</h3>
+    <div class="meta">Se rellenan solos para evitar errores.</div>
+    <div class="row"><span>Órgano gestor</span><b>GE0000001</b></div>
+    <div class="row"><span>Unidad tramitadora</span><b>GE0000002</b></div>
+    <div class="row"><span>Oficina contable</span><b>GE0000003</b></div>
+    <div class="row" style="border:0"><span>Nº de expediente</span><b>EXP-0012/26</b></div>
+    <div class="meta" style="margin-top:6px">Códigos DIR3 ficticios en el prototipo.</div>
+   </div>
+   <div class="btn sec">Ir a emitir la factura electrónica</div>
+  </div>
+ </div>
+
+ <div class="screen" id="s-fic">
+  <div class="hdr"><h1>Mi ficha</h1><small>Contraincendios Ebro, S. L.</small></div>
+  <div class="body">
+   <div class="card" style="text-align:center">
+    <span class="tag t-ok">Homologado</span>
+    <div class="score">7 / 8</div>
+    <div class="meta">Última evaluación de cumplimiento</div>
+   </div>
+   <div class="card"><h3>Criterios (0 a 2)</h3>
+    <div class="row" style="border:0"><span>Plazo</span><b>2</b></div><div class="bar"><span style="width:100%"></span></div>
+    <div class="row" style="border:0"><span>Adecuación</span><b>1</b></div><div class="bar"><span style="width:50%"></span></div>
+    <div class="row" style="border:0"><span>Documentación</span><b>2</b></div><div class="bar"><span style="width:100%"></span></div>
+    <div class="row" style="border:0"><span>Recepción</span><b>2</b></div><div class="bar"><span style="width:100%"></span></div>
+   </div>
+   <div class="card"><h3>Mis documentos</h3>
+    <div class="meta">✓ Declaración responsable</div>
+    <div class="meta">✓ Alta en Terceros</div>
+    <div class="meta">✓ Datos de facturación</div>
+   </div>
+   <div class="reset" onclick="reiniciar()">Reiniciar demo</div>
+  </div>
+ </div>
+
+ <div id="nav">
+  <div id="n-inv" class="on" onclick="go('s-inv')"><i>✉</i>Invitaciones</div>
+  <div id="n-mis" onclick="go('s-mis')"><i>☰</i>Mis ofertas</div>
+  <div id="n-fic" onclick="go('s-fic')"><i>★</i>Mi ficha</div>
+ </div>
+</div>
+</div>
+<script>
+var sent=false,signed=false;
+function save(){try{localStorage.setItem('licitacionmovil',JSON.stringify({sent:sent,signed:signed,precio:document.getElementById('precio').value,c1:st.c1,c2:st.c2}));}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem('licitacionmovil')||'null');if(!d)return;sent=!!d.sent;signed=!!d.signed;if(d.precio)document.getElementById('precio').value=d.precio;st.c1=d.c1!==false;st.c2=d.c2!==false;}catch(e){}}
+function firmar(){signed=true;paintSign();save();}
+function paintSign(){var b=document.getElementById('firma');if(!b)return;b.innerHTML=signed?'✓ Firmada y devuelta':'Firmar y devolver';b.className='btn'+(signed?' off':'');}
+function reiniciar(){try{localStorage.removeItem('licitacionmovil');}catch(e){}location.reload();}
+function go(id){
+ var s=document.getElementsByClassName('screen');
+ for(var i=0;i<s.length;i++){s[i].className='screen'+(s[i].id===id?' on':'');}
+ var map={'s-inv':'n-inv','s-det':'n-inv','s-of':'n-inv','s-ok':'n-inv','s-mis':'n-mis','s-adj':'n-mis','s-fic':'n-fic'};
+ var n=document.getElementById('nav').children;
+ for(var j=0;j<n.length;j++){n[j].className=(n[j].id===map[id])?'on':'';}
+ if(id==='s-mis'){document.getElementById('nueva').style.display=sent?'block':'none';}
+}
+function num(v){v=String(v).replace(/\./g,'').replace(',','.');var x=parseFloat(v);return isNaN(x)?0:x;}
+function fmt(x){var p=x.toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return p[0]+','+p[1]+' €';}
+function calc(){
+ var p=num(document.getElementById('precio').value);
+ document.getElementById('iva').innerHTML=fmt(p*0.21);
+ document.getElementById('tot').innerHTML=fmt(p*1.21);
+ document.getElementById('okt').innerHTML=fmt(p*1.21);
+ document.getElementById('aviso').style.display=(p>7500)?'block':'none';
+ refresh();save();
+}
+var st={c1:true,c2:true};
+function paintBox(k){var b=document.getElementById(k==='c1'?'b1':'b2');b.className='box'+(st[k]?' on':'');b.innerHTML=st[k]?'✓':'';}
+function tog(k){st[k]=!st[k];paintBox(k);refresh();save();}
+function ok(){return num(document.getElementById('precio').value)>0&&num(document.getElementById('precio').value)<=7500&&st.c1&&st.c2;}
+function refresh(){document.getElementById('env').className='btn'+(ok()?'':' off');}
+function enviar(){if(!ok())return;sent=true;calc();save();go('s-ok');}
+load();paintBox('c1');paintBox('c2');paintSign();calc();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script></body></html>
